@@ -20,7 +20,7 @@ public class PlayerMovement : MonoBehaviour
     public void OnMove(InputValue input)
     {
         Debug.Log("move");
-        inputVector = input.Get<Vector2>();
+        inputVector = input.Get<Vector2>().normalized;
     }
 
     public void FixedUpdate()
