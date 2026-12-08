@@ -320,7 +320,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 511a16821ba01446c88d9b31c8eaf86e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 5
+  walkSpeed: 15
+  sprintSpeed: 20
+  crouchSpeed: 10
   bulletSpeed: 10
   recoil: 0.1
   body: {fileID: 143030199}

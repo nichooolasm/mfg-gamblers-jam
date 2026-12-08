@@ -5,7 +5,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private float speed;
+    [SerializeField] private float walkSpeed;
+    [SerializeField] private float sprintSpeed;
+    [SerializeField] private float crouchSpeed;
     [SerializeField] private float bulletSpeed;
     [SerializeField] private float recoil;
     [SerializeField] private Rigidbody2D body;
@@ -18,10 +20,12 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 mousePos;
     private Vector2 direction;
     private Vector2 dest;
+    private float speed;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         cam = Camera.main;
+        speed = walkSpeed;
     }
 
     public void OnMove(InputValue input)
@@ -40,7 +44,7 @@ public class PlayerMovement : MonoBehaviour
         {
             GameObject clone = Instantiate(bullet, body.transform.position, body.transform.rotation);
             clone.GetComponent<Rigidbody2D>().AddForce(body.transform.up * bulletSpeed, ForceMode2D.Impulse);
-            dest -= (Vector2) (body.transform.up * recoil);
+            //recoil // dest -= (Vector2) (body.transform.up * recoil);
             timeSinceShot = Time.fixedTime;
         }
         Vector2 position = Vector2.Lerp(body.position, dest, 0.5f);
@@ -51,5 +55,24 @@ public class PlayerMovement : MonoBehaviour
     {
         Debug.Log("shoot");
         shoot = !shoot;
+    }
+
+    public void OnSprint()
+    {
+        if (speed != sprintSpeed) {
+            speed = sprintSpeed;
+        } else
+        {
+            speed = walkSpeed;
+        }
+    }
+    public void OnCrouch()
+    {
+        if (speed != crouchSpeed) {
+            speed = crouchSpeed;
+        } else
+        {
+            speed = walkSpeed;
+        }
     }
 }
