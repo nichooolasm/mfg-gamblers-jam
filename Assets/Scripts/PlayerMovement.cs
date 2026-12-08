@@ -1,10 +1,13 @@
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float speed;
     [SerializeField] private float bulletSpeed;
+    [SerializeField] private float recoil;
     [SerializeField] private Rigidbody2D body;
     [SerializeField] private GameObject bullet;
     [SerializeField] private float cooldown;
@@ -14,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
     private Camera cam;
     private Vector2 mousePos;
     private Vector2 direction;
+    private Vector2 dest;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,14 +35,16 @@ public class PlayerMovement : MonoBehaviour
         direction = mousePos;
         transform.up = direction;
         Vector2 moveVelocity = inputVector * speed;
-        Vector2 position = body.position + moveVelocity * Time.fixedDeltaTime;
-        body.MovePosition(position);
+        dest = body.position + moveVelocity * Time.fixedDeltaTime;
         if (shoot && Time.fixedTime - timeSinceShot >= cooldown)
         {
             GameObject clone = Instantiate(bullet, body.transform.position, body.transform.rotation);
             clone.GetComponent<Rigidbody2D>().AddForce(body.transform.up * bulletSpeed, ForceMode2D.Impulse);
+            dest -= (Vector2) (body.transform.up * recoil);
             timeSinceShot = Time.fixedTime;
         }
+        Vector2 position = Vector2.Lerp(body.position, dest, 0.5f);
+        body.MovePosition(position);
     }
 
     public void OnShoot()
