@@ -15,9 +15,12 @@ public class Boss : MonoBehaviour
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+    void Update()
     {
-        Vector2 dest = player.ClosestPoint(body.transform.position).normalized / player.ClosestPoint(body.transform.position);
+        if (health <= 0)
+        {
+            
+        }
     }
     public void damage(int damage)
     {
