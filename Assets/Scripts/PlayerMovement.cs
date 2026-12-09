@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Rigidbody2D body;
     [SerializeField] private GameObject bullet;
     [SerializeField] private float cooldown;
+    [SerializeField] private float health;
     Vector2 inputVector;
     float timeSinceShot;
     bool shoot = false;
@@ -44,7 +45,7 @@ public class PlayerMovement : MonoBehaviour
         {
             GameObject clone = Instantiate(bullet, body.transform.position, body.transform.rotation);
             clone.GetComponent<Rigidbody2D>().AddForce(body.transform.up * bulletSpeed, ForceMode2D.Impulse);
-            //recoil // dest -= (Vector2) (body.transform.up * recoil);
+            //recoil //dest -= (Vector2) (body.transform.up * recoil);
             timeSinceShot = Time.fixedTime;
         }
         Vector2 position = Vector2.Lerp(body.position, dest, 0.5f);
@@ -53,7 +54,6 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnShoot()
     {
-        Debug.Log("shoot");
         shoot = !shoot;
     }
 
@@ -74,5 +74,10 @@ public class PlayerMovement : MonoBehaviour
         {
             speed = walkSpeed;
         }
+    }
+
+    public void damage(int damage)
+    {
+        this.health -= damage;
     }
 }
