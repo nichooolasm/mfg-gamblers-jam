@@ -3,7 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
-public class PlayerMovement : MonoBehaviour
+public class Player : MonoBehaviour
 {
     [SerializeField] private float walkSpeed;
     [SerializeField] private float sprintSpeed;
@@ -76,8 +76,10 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    public void damage(int damage)
+    public void TakeDamage(int damage)
     {
+        Debug.Log("player hit!");
         this.health -= damage;
     }
+
 }
