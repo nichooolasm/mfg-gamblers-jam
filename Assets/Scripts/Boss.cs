@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -15,17 +16,36 @@ public class Boss : MonoBehaviour
     [SerializeField] private float cooldown;
     [SerializeField] private float blobCooldown;
     [SerializeField] private float bulletSpeed;
+    [SerializeField] private float adjust;
     private float timeShot;
     private float timeBlob;
     private float rotate = 0;
     private float start;
     private float angle = 0;
+    private float change = 0.8f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         start = Time.time;
+        StartCoroutine(Float());
     }
+
+    private IEnumerator Float() 
+    {
+        while (true) 
+        {
+            float yPos = -2 + change;
+            body.transform.position = Vector2.Lerp(body.transform.position, new Vector2(body.transform.position.x, yPos), 0.1f);
+            if (Mathf.Abs(body.transform.position.y - yPos) < 0.08f)
+            {
+                Debug.Log("change");
+                change = -change;
+            }
+            yield return new WaitForSeconds(0.2f);
+        }
+    }
+
 
     // Update is called once per frame
     void Update()
@@ -49,7 +69,8 @@ public class Boss : MonoBehaviour
         if (Time.time - timeShot >= cooldown) {
             float i = rotate;
             for (; i < 360 + rotate; i += 15) {
-                GameObject clone = Instantiate(bullet, body.transform.position, Quaternion.Euler(0, 0, i));
+                Vector2 posAdjust = new Vector2(body.transform.position.x, body.transform.position.y + adjust);
+                GameObject clone = Instantiate(bullet, posAdjust, Quaternion.Euler(0, 0, i));
                 clone.GetComponent<Rigidbody2D>().AddForce(clone.transform.up * bulletSpeed, ForceMode2D.Impulse);
             }
             timeShot = Time.time;
@@ -66,10 +87,10 @@ public class Boss : MonoBehaviour
         if (Time.time - timeBlob >= blobCooldown)
         {
             bool blobFail = false;
-            Vector2 polarPos = calcBlobPos();
+            Vector2 polarPos = CalcBlobPos();
             for(int i = 0; Physics2D.OverlapCircle(polarPos, 1); i++)
             {
-                polarPos = calcBlobPos();
+                polarPos = CalcBlobPos();
                 if (i > 10)
                 {
                     blobFail = true;
@@ -84,9 +105,9 @@ public class Boss : MonoBehaviour
         }
     }
 
-    private Vector2 calcBlobPos()
+    private Vector2 CalcBlobPos()
     {
-        double radius = Math.Pow(UnityEngine.Random.Range(43, 100) / 100.0, 2) * 14.0;
+        double radius = Math.Pow(UnityEngine.Random.Range(40, 100) / 100.0, 2) * 14.0;
             double jitter = UnityEngine.Random.Range(-15, 15);
             angle += 137.5f;
             if (angle >= 360)
@@ -97,7 +118,7 @@ public class Boss : MonoBehaviour
             return new Vector2((float) (math.cos(radians) * radius), (float) (math.sin(radians) * radius));
     }
 
-    public void damage(int damage)
+    public void Damage(float damage)
     {
         this.health -= damage;
     }

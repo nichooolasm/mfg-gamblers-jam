@@ -1,10 +1,14 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public class BlobScript : MonoBehaviour
 {
     [SerializeField] private float wait;
+    [SerializeField] private CircleCollider2D player;
     private float start;
     private Vector2 pos;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -19,6 +23,15 @@ public class BlobScript : MonoBehaviour
         if (Time.time - start >= wait)
         {
             gameObject.transform.position = pos;
+        }
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.collider == player) {
+            try {
+                player.gameObject.GetComponent<Hitbox>().Damage(1);
+            } catch (NullReferenceException) {}
         }
     }
 }

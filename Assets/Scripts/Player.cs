@@ -13,7 +13,7 @@ public class Player : MonoBehaviour
     [SerializeField] private Rigidbody2D body;
     [SerializeField] private GameObject bullet;
     [SerializeField] private float cooldown;
-    [SerializeField] private float health;
+    [SerializeField] private float health = 100;
     Vector2 inputVector;
     float timeSinceShot;
     bool shoot = false;
@@ -76,10 +76,10 @@ public class Player : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damage)
+    public void Damage(float damage)
     {
-        Debug.Log("player hit!");
-        this.health -= damage;
+        Debug.Log("hit");
+        health -= damage;
     }
 
 }

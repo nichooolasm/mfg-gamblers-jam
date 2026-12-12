@@ -23,9 +23,11 @@ public class Bullet : MonoBehaviour
     {
         if (collision.collider == target)
         {
-            Debug.Log("hit");
             try {
-                target.gameObject.GetComponent<Boss>().damage(1);
+                target.gameObject.GetComponent<Boss>().Damage(1);
+            } catch (NullReferenceException) {}
+            try {
+                target.gameObject.GetComponent<Hitbox>().Damage(1);
             } catch (NullReferenceException) {}
             ParticleSystem clone = Instantiate(blood, collision.GetContact(0).point, new Quaternion(0, 0, -gameObject.transform.rotation.z, gameObject.transform.rotation.w));
             Destroy(clone.gameObject, 0.1f);

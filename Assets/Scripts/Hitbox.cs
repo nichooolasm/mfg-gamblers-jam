@@ -1,16 +1,15 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Hitbox : MonoBehaviour
 {
 
     [SerializeField] private Player player;
+    [SerializeField] private Image image;
 
-    void OnTriggerEnter2D(Collider2D collision)
+    public void Damage(float damage)
     {
-        
-        if(collision.gameObject.CompareTag("Enemy"))
-        {
-            player.TakeDamage(1);
-        }
+            player.Damage(damage);
+            image.gameObject.GetComponent<Damage>().ShowDamage();
     }
 }
