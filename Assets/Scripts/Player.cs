@@ -12,6 +12,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float recoil;
     [SerializeField] private Rigidbody2D body;
     [SerializeField] private GameObject bullet;
+    [SerializeField] private GameObject gun;
     [SerializeField] private float cooldown;
     [SerializeField] private float health = 100;
     Vector2 inputVector;
@@ -36,6 +37,7 @@ public class Player : MonoBehaviour
 
     public void FixedUpdate()
     {
+        gun.transform.rotation = Quaternion.Euler(0, 0, gameObject.transform.rotation.z - 40);
         mousePos = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue()) - cam.transform.position;
         direction = mousePos;
         transform.up = direction;

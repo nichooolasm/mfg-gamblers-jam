@@ -8,7 +8,6 @@ public class Boss : MonoBehaviour
 {    
     
     [SerializeField] private float health;
-
     [SerializeField] private Rigidbody2D player;
     [SerializeField] private Rigidbody2D body;
     [SerializeField] private GameObject bullet;
@@ -50,6 +49,10 @@ public class Boss : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (health <= 0)
+        {
+            Destroy(gameObject);
+        }
         float secs = Time.time - start;
         if (secs < 10)
         {
