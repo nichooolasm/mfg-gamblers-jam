@@ -64,6 +64,7 @@ public class Player : MonoBehaviour
 
     public void OnShoot()
     {
+        Debug.Log("shoot");
         shoot = !shoot;
     }
 

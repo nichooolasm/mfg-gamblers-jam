@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -8,14 +9,21 @@ public class Boss : MonoBehaviour
 {    
     
     [SerializeField] private float health;
+    [SerializeField] private float healthBoss2;
     [SerializeField] private Rigidbody2D player;
     [SerializeField] private Rigidbody2D body;
     [SerializeField] private GameObject bullet;
     [SerializeField] private GameObject blob;
     [SerializeField] private float cooldown;
     [SerializeField] private float blobCooldown;
+    [SerializeField] private float eyeCooldown;
+    [SerializeField] private int eyeNumber;
+    [SerializeField] private float featherCooldown;
+    [SerializeField] private float meteorCooldown;
+    [SerializeField] private float swordCooldown;
     [SerializeField] private float bulletSpeed;
     [SerializeField] private float adjust;
+    [SerializeField] private GameObject eye;
     private float timeShot;
     private float timeBlob;
     private float rotate = 0;
@@ -23,6 +31,8 @@ public class Boss : MonoBehaviour
     private float angle = 0;
     private float change = 0.8f;
     private static float bossNum = 1;
+    private float eyeTime;
+    private float eyeConfig = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -52,20 +62,54 @@ public class Boss : MonoBehaviour
     {
         if (health <= 0)
         {
+            Debug.Log("boss ded");
             bossNum++;
-            Destroy(gameObject);
+            if(bossNum == 2)
+            {
+                health = healthBoss2;
+                eyeTime = Time.time;
+            }
+            //Destroy(gameObject);
         }
-        float secs = Time.time - start;
-        if (secs < 10)
+        if(bossNum == 1) {
+            float secs = Time.time - start;
+            if (secs < 10)
+            {
+                Shoot();
+            } else if (secs < 15)
+            {
+                Shoot();
+                Blobs();
+            } else if (secs >= 15)
+            {
+                start = Time.time;
+            }
+        } else if(bossNum == 2)
         {
-            Shoot();
-        } else if (secs < 15)
-        {
-            Shoot();
-            Blobs();
-        } else if (secs >= 15)
-        {
-            start = Time.time;
+            if(Time.time >= eyeTime)
+            {
+                Eyes();
+                if(eyeConfig == 1)
+                {
+                    eyeConfig = 2;
+                } else
+                {
+                    eyeConfig = 1;
+                }
+                eyeTime = Time.time + eyeCooldown;
+            }
+            if(health < 350)
+            {
+                
+            }
+            if(health < 250)
+            {
+                
+            }
+            if(health < 150)
+            {
+                
+            }
         }
     }
 
@@ -110,6 +154,25 @@ public class Boss : MonoBehaviour
         }
     }
 
+    private void Eyes()
+    {
+        Vector3 startPosition = this.transform.position;
+        int startingDegrees = 0;
+        if(eyeConfig == 2)
+        {
+            startingDegrees = 45;
+        }
+        for(int circles = 0; circles < 4; circles++)
+        {
+            for(int eyes = 0; eyes < eyeNumber; eyes++)
+            {
+                Vector3 eyePosition = startPosition + Quaternion.Euler(0, 0, startingDegrees) * Vector2.right;
+                GameObject clone = Instantiate(eye, eyePosition, Quaternion.Euler(0, 0, 360 / eyeNumber * eyes));
+            }
+            startingDegrees += 90;
+        }
+    }
+
     private Vector2 CalcBlobPos()
     {
         double radius = Math.Pow(UnityEngine.Random.Range(40, 100) / 100.0, 2) * 14.0;
@@ -132,4 +195,5 @@ public class Boss : MonoBehaviour
     {
         return bossNum;
     }
+
 }
