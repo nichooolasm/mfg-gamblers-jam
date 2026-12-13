@@ -24,10 +24,14 @@ public class Boss : MonoBehaviour
     [SerializeField] private float featherCooldown;
     [SerializeField] private float meteorCooldown;
     [SerializeField] private float swordCooldown;
+    [SerializeField] private float swordNumber;
     [SerializeField] private float bulletSpeed;
     [SerializeField] private float adjust;
     [SerializeField] private GameObject eye;
     [SerializeField] private GameObject bee;
+    [SerializeField] private GameObject sword;
+    [SerializeField] private GameObject meteor;
+    [SerializeField] private GameObject feather;
     private float timeShot;
     private float timeEye;
     //i love bee time
@@ -39,6 +43,9 @@ public class Boss : MonoBehaviour
     private float change = 0.8f;
     private static float bossNum = 1;
     private float eyeTime;
+    private float swordTime;
+    private float meteorTime;
+    private float featherTime;
     private float eyeConfig = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -74,7 +81,6 @@ public class Boss : MonoBehaviour
             if(bossNum == 2)
             {
                 health = healthBoss2;
-                eyeTime = Time.time;
             } else if (bossNum == 3)
             {
                 rotate = 0;
@@ -112,15 +118,27 @@ public class Boss : MonoBehaviour
             }
             if(health < 350)
             {
-                
+                if(Time.time >= swordTime)
+                {
+                    Swords();
+                    swordTime = Time.time + swordCooldown;
+                }
             }
             if(health < 250)
             {
-                
+                if(Time.time >= meteorTime)
+                {
+                    Meteor();
+                    meteorTime = Time.time + meteorCooldown;
+                }
             }
             if(health < 150)
             {
-                
+                if(Time.time >= featherTime)
+                {
+                    Feathers();
+                    featherTime = Time.time + featherCooldown;
+                }
             }
         } else if (bossNum == 3)
         {
@@ -213,6 +231,25 @@ public class Boss : MonoBehaviour
             clone.GetComponent<Bee>().AddPlayer(player);
             beeTime = Time.time;
         }
+    }
+
+    private void Swords()
+    {
+        for(int swords = 0; swords < swordNumber; swords++)
+        {
+            GameObject clone = Instantiate(sword, this.transform.position, Quaternion.Euler(0, 0, 360 / swordNumber * swords));
+            clone.GetComponent<Sword>().PointToPlayer(player.gameObject.transform.position);
+        }
+    }
+
+    void Meteor()
+    {
+        GameObject clone = Instantiate(meteor, this.transform.position, Quaternion.Euler(0, 0, UnityEngine.Random.Range(0f, 360f)));
+    }
+
+    void Feathers()
+    {
+         GameObject clone = Instantiate(feather, new Vector3(UnityEngine.Random.Range(-15f, 15f), 15, 0), Quaternion.Euler(0, 0, 0));
     }
 
     private Vector2 CalcBlobPos()

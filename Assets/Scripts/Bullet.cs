@@ -28,12 +28,22 @@ public class Bullet : MonoBehaviour
             } catch (NullReferenceException) {}
             try {
                 target.gameObject.GetComponent<Hitbox>().Damage(1);
-            } catch (NullReferenceException) {}
+            } 
+            catch (NullReferenceException) {}
             ParticleSystem clone = Instantiate(blood, collision.GetContact(0).point, new Quaternion(0, 0, -gameObject.transform.rotation.z, gameObject.transform.rotation.w));
             Destroy(clone.gameObject, 0.1f);
             Destroy(gameObject);
         } else
         {
+            Destroy(gameObject);
+        }
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.gameObject.CompareTag("Meteor"))
+        {
+            collision.gameObject.GetComponent<Meteor>().Damage(1);
             Destroy(gameObject);
         }
     }

@@ -110,7 +110,7 @@ MonoBehaviour:
   targetRadius: 1.5
   rotateSpeed: 270
   expandSpeed: 1
-  bulletSpeed: 0.25
+  bulletSpeed: -0.25
   splitTime: 1
   blood: {fileID: 1312008012831017917, guid: ed6f648f92cec427a9d9d17121cac3d7, type: 3}
   eye: {fileID: 8965108267853643680}
@@ -176,4 +176,4 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.3
+  m_Radius: 0.25
