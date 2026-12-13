@@ -22,6 +22,7 @@ public class Boss : MonoBehaviour
     private float start;
     private float angle = 0;
     private float change = 0.8f;
+    private static float bossNum = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -51,6 +52,7 @@ public class Boss : MonoBehaviour
     {
         if (health <= 0)
         {
+            bossNum++;
             Destroy(gameObject);
         }
         float secs = Time.time - start;
@@ -124,5 +126,10 @@ public class Boss : MonoBehaviour
     public void Damage(float damage)
     {
         this.health -= damage;
+    }
+
+    public static float getBossNum()
+    {
+        return bossNum;
     }
 }
