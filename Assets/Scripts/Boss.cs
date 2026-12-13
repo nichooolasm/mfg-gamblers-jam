@@ -197,7 +197,7 @@ public class Boss : MonoBehaviour
 
     private void Eyes()
     {
-        if (bossNum == 2) {
+        if (bossNum == 3) {
             Vector3 startPosition = this.transform.position;
             int startingDegrees = 0;
             if(eyeConfig == 2)
@@ -213,7 +213,7 @@ public class Boss : MonoBehaviour
                 }
                 startingDegrees += 90;
             }
-        } else if (bossNum == 3)
+        } else if (bossNum == 2)
         {
             if (Time.time - timeEye >= eyeCooldown2) {
             float i = rotate;

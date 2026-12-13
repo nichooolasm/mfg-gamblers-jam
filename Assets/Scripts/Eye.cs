@@ -39,6 +39,12 @@ public class Eye : MonoBehaviour
     void Update()
     {
         if (Boss.getBossNum() == 3) {
+            if (spawnNum != 3)
+            {
+                Debug.Log("destroy");
+                Destroy(gameObject);
+                return;
+            }
             if(radius < targetRadius)
             {
                 angle += rotateSpeed * Time.deltaTime;
@@ -55,12 +61,6 @@ public class Eye : MonoBehaviour
             }
         } else if (Boss.getBossNum() == 2)
         {
-            if (spawnNum != 2)
-            {
-                Debug.Log("destroy");
-                Destroy(gameObject);
-                return;
-            }
             if (Time.time - timeEye >= splitTime)
             {
                 Debug.Log("spawn");

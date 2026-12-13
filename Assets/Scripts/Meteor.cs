@@ -15,14 +15,6 @@ public class Meteor : MonoBehaviour
         this.GetComponent<Rigidbody2D>().AddForce(-transform.up * bulletSpeed, ForceMode2D.Impulse);
     }
 
-    void Update()
-    {
-        if (Boss.getBossNum() != 2)
-        {
-            Destroy(gameObject);
-        }
-    }
-
     public void Damage(int damage)
     {
         health -= damage;

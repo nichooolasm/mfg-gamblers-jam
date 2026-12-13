@@ -15,6 +15,14 @@ public class Bee : MonoBehaviour
         spawn = Time.time;
     }
 
+    void Update()
+    {
+        if (Boss.getBossNum() != 2)
+        {
+            Destroy(gameObject);
+        }
+    }
+
     public void AddPlayer(Rigidbody2D player)
     {
         this.player = player;

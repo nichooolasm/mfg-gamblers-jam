@@ -21,10 +21,6 @@ public class Feather : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Boss.getBossNum() != 2)
-        {
-            Destroy(gameObject);
-        }
         float x = Mathf.Sin((Time.time - startTime + offset) * driftSpeed) * drift;
         float y = (Time.time - startTime) * -fallSpeed;
         transform.position = startPosition + new Vector3(x, y, 0);

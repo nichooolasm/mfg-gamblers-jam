@@ -13,6 +13,16 @@ public class Bullet : MonoBehaviour
         
     }
 
+    void Update()
+    {
+        if(!target.CompareTag("Enemy")) {
+            if (Boss.getBossNum() != 1)
+            {
+                Destroy(gameObject);
+            }
+        }
+    }
+
     // Update is called once per frame
     void FixedUpdate()
     {
