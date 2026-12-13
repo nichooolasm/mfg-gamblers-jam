@@ -59,18 +59,18 @@ public class Player : MonoBehaviour
         shoot = !shoot;
     }
 
-    public void OnSprint()
+    public void OnSprint(InputValue value)
     {
-        if (speed != sprintSpeed) {
+        if (value.isPressed) {
             speed = sprintSpeed;
         } else
         {
             speed = walkSpeed;
         }
     }
-    public void OnCrouch()
+    public void OnCrouch(InputValue value)
     {
-        if (speed != crouchSpeed) {
+        if (value.isPressed) {
             speed = crouchSpeed;
         } else
         {
