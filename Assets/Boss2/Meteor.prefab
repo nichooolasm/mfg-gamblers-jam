@@ -138,7 +138,7 @@ MonoBehaviour:
   blood: {fileID: 1312008012831017917, guid: ed6f648f92cec427a9d9d17121cac3d7, type: 3}
   star: {fileID: 6099645002699628935, guid: b4f0eeed78ec34ff5af76a77dc91e130, type: 3}
   starNumber: 15
-  health: 15
+  health: 7
 --- !u!70 &8206375379091184365
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

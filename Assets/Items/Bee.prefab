@@ -110,7 +110,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   body: {fileID: 9123215042030000154}
   blood: {fileID: 853237474863732218, guid: a38d1e6b8e7f84d4ba11ff27ff491790, type: 3}
-  beeSpeed: 5
+  beeSpeed: 3
   fuse: 5
 --- !u!50 &9123215042030000154
 Rigidbody2D:

@@ -35,10 +35,6 @@ public class Sword : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Boss.getBossNum() != 3)
-        {
-            Destroy(gameObject);
-        }
         if(radius < targetRadius)
         {
             elapsedTime += Time.deltaTime;

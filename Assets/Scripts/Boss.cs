@@ -13,6 +13,7 @@ public class Boss : MonoBehaviour
     [SerializeField] private float healthBoss3;
     [SerializeField] private Rigidbody2D player;
     [SerializeField] private Rigidbody2D body;
+    [SerializeField] private CircleCollider2D collider;
     [SerializeField] private GameObject bullet;
     [SerializeField] private GameObject blob;
     [SerializeField] private float cooldown;
@@ -51,10 +52,12 @@ public class Boss : MonoBehaviour
     private float meteorTime;
     private float featherTime;
     private float eyeConfig = 1;
+    private bool vulnerable = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        bossNum = 1;
         start = Time.time;
         StartCoroutine(Float());
         PlayLoopingClip(blobMusic);
@@ -81,10 +84,14 @@ public class Boss : MonoBehaviour
     {
         if (health <= 0)
         {
+            player.gameObject.GetComponent<Player>().Heal();
+            gameObject.GetComponent<Transition>().disable();
             Debug.Log("boss ded");
             bossNum++;
             if(bossNum == 3)
             {
+                collider.radius = 3;
+                collider.offset = new Vector2(0, -1);
                 PlayLoopingClip(throneMusic);
                 health = healthBoss3;
             } else if (bossNum == 2)
@@ -94,7 +101,6 @@ public class Boss : MonoBehaviour
                 health = healthBoss2;
                 timeEye = Time.time;
             }
-            //Destroy(gameObject);
         }
         if(bossNum == 1) {
             float secs = Time.time - start;
@@ -123,7 +129,7 @@ public class Boss : MonoBehaviour
                 }
                 eyeTime = Time.time + eyeCooldown;
             }
-            if(health < 450)
+            if(health < 400)
             {
                 if(Time.time >= swordTime)
                 {
@@ -274,7 +280,11 @@ public class Boss : MonoBehaviour
 
     public void Damage(float damage)
     {
-        this.health -= damage;
+        if (vulnerable)
+        {
+            this.health -= damage;
+        }
+        
     }
 
     public static float getBossNum()
@@ -288,6 +298,11 @@ public class Boss : MonoBehaviour
         backgroundMusic.clip = clip;
         backgroundMusic.loop = true;
         backgroundMusic.Play();
+    }
+
+    public void setVulnerable(bool vulnerable)
+    {
+        this.vulnerable = vulnerable;
     }
 
 }

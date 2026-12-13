@@ -1,8 +1,9 @@
-using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+
+
 public class Player : MonoBehaviour
 {
     [SerializeField] private float walkSpeed;
@@ -13,6 +14,7 @@ public class Player : MonoBehaviour
     [SerializeField] private Rigidbody2D body;
     [SerializeField] private GameObject bullet;
     [SerializeField] private Image image;
+    [SerializeField] private RawImage healthBar;
     [SerializeField] private GameObject gun;
     [SerializeField] private float cooldown;
     [SerializeField] private float health = 100;
@@ -35,6 +37,14 @@ public class Player : MonoBehaviour
     public void OnMove(InputValue input)
     {
         inputVector = input.Get<Vector2>().normalized;
+    }
+
+    void Update()
+    {
+        if (health <= 0)
+        {
+            SceneManager.LoadScene("Lose");
+        }
     }
 
     public void FixedUpdate()
@@ -93,11 +103,22 @@ public class Player : MonoBehaviour
         Debug.Log("hit");
         health -= damage;
         image.gameObject.GetComponent<Damage>().ShowDamage();
+        healthBar.rectTransform.sizeDelta = new Vector2(60, health * 54);
+        Debug.Log(health * 54);
+        healthBar.rectTransform.anchoredPosition = new Vector2(-900, healthBar.rectTransform.anchoredPosition.y - (damage * 54 / 2));
     }
 
     public Rigidbody2D getRigidBody()
     {
         return body;
+    }
+
+    public void Heal()
+    {
+        health = 25;
+        healthBar.rectTransform.sizeDelta = new Vector2(60, 1350);
+        healthBar.rectTransform.anchoredPosition = new Vector2(-900, 0);
+
     }
 
 }
