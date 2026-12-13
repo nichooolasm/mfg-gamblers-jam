@@ -10,6 +10,7 @@ public class Boss : MonoBehaviour
     
     [SerializeField] private float health;
     [SerializeField] private float healthBoss2;
+    [SerializeField] private float healthBoss3;
     [SerializeField] private Rigidbody2D player;
     [SerializeField] private Rigidbody2D body;
     [SerializeField] private GameObject bullet;
@@ -17,6 +18,7 @@ public class Boss : MonoBehaviour
     [SerializeField] private float cooldown;
     [SerializeField] private float blobCooldown;
     [SerializeField] private float eyeCooldown;
+    [SerializeField] private float eyeCooldown2;
     [SerializeField] private int eyeNumber;
     [SerializeField] private float featherCooldown;
     [SerializeField] private float meteorCooldown;
@@ -25,6 +27,7 @@ public class Boss : MonoBehaviour
     [SerializeField] private float adjust;
     [SerializeField] private GameObject eye;
     private float timeShot;
+    private float timeEye;
     private float timeBlob;
     private float rotate = 0;
     private float start;
@@ -68,6 +71,11 @@ public class Boss : MonoBehaviour
             {
                 health = healthBoss2;
                 eyeTime = Time.time;
+            } else if (bossNum == 3)
+            {
+                rotate = 0;
+                health = healthBoss3;
+                timeEye = Time.time;
             }
             //Destroy(gameObject);
         }
@@ -110,6 +118,9 @@ public class Boss : MonoBehaviour
             {
                 
             }
+        } else if (bossNum == 3)
+        {
+            Eyes();
         }
     }
 
@@ -156,20 +167,37 @@ public class Boss : MonoBehaviour
 
     private void Eyes()
     {
-        Vector3 startPosition = this.transform.position;
-        int startingDegrees = 0;
-        if(eyeConfig == 2)
-        {
-            startingDegrees = 45;
-        }
-        for(int circles = 0; circles < 4; circles++)
-        {
-            for(int eyes = 0; eyes < eyeNumber; eyes++)
+        if (bossNum == 2) {
+            Vector3 startPosition = this.transform.position;
+            int startingDegrees = 0;
+            if(eyeConfig == 2)
             {
-                Vector3 eyePosition = startPosition + Quaternion.Euler(0, 0, startingDegrees) * Vector2.right;
-                GameObject clone = Instantiate(eye, eyePosition, Quaternion.Euler(0, 0, 360 / eyeNumber * eyes));
+                startingDegrees = 45;
             }
-            startingDegrees += 90;
+            for(int circles = 0; circles < 4; circles++)
+            {
+                for(int eyes = 0; eyes < eyeNumber; eyes++)
+                {
+                    Vector3 eyePosition = startPosition + Quaternion.Euler(0, 0, startingDegrees) * Vector2.right;
+                    GameObject clone = Instantiate(eye, eyePosition, Quaternion.Euler(0, 0, 360 / eyeNumber * eyes));
+                }
+                startingDegrees += 90;
+            }
+        } else if (bossNum == 3)
+        {
+            if (Time.time - timeEye >= eyeCooldown2) {
+            float i = rotate;
+            for (; i < 360 + rotate; i += 45) {
+                GameObject clone = Instantiate(eye, new Vector2(body.transform.position.x, body.transform.position.y), Quaternion.Euler(0, 0, i));
+                clone.GetComponent<Rigidbody2D>().AddForce(clone.transform.up * bulletSpeed, ForceMode2D.Impulse);
+            }
+            timeEye = Time.time;
+            rotate += 15;
+        }
+        if (rotate == 60)
+        {
+            rotate = 0;
+        }
         }
     }
 

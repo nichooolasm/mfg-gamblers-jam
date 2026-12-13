@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Eye : MonoBehaviour
@@ -9,35 +10,66 @@ public class Eye : MonoBehaviour
     private float angle;
     private float radius;
     private bool initialShoot = true;
+    private float timeEye;
+    private float spawnNum;
     [SerializeField] private float targetRadius;
     [SerializeField] private float rotateSpeed;
     [SerializeField] private float expandSpeed;
     [SerializeField] private float bulletSpeed;
+    [SerializeField] private float splitTime;
     [SerializeField] private ParticleSystem blood;
+    [SerializeField] private GameObject eye;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        center = this.transform.position;
-        angle = this.transform.rotation.eulerAngles.z;
-        rotateSpeed *= UnityEngine.Random.Range(0.9f, 1.1f);
+        spawnNum = Boss.getBossNum();
+        if (Boss.getBossNum() == 2) {
+            center = this.transform.position;
+            angle = this.transform.rotation.eulerAngles.z;
+            rotateSpeed *= UnityEngine.Random.Range(0.9f, 1.1f);
+        } else if (Boss.getBossNum() == 3)
+        {
+            timeEye = Time.time;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(radius < targetRadius)
+        if (Boss.getBossNum() == 2) {
+            if(radius < targetRadius)
+            {
+                angle += rotateSpeed * Time.deltaTime;
+                radius += expandSpeed * Time.deltaTime;
+                radius = Mathf.Min(radius, targetRadius);
+                Vector3 offset = Quaternion.Euler(0, 0, angle) * Vector3.right * radius;
+                transform.position = center + offset;
+            } else
+            {
+                if(initialShoot) {
+                    this.GetComponent<Rigidbody2D>().AddForce(transform.right * bulletSpeed, ForceMode2D.Impulse);
+                    initialShoot = false;
+                }
+            }
+        } else if (Boss.getBossNum() == 3)
         {
-            angle += rotateSpeed * Time.deltaTime;
-            radius += expandSpeed * Time.deltaTime;
-            radius = Mathf.Min(radius, targetRadius);
-            Vector3 offset = Quaternion.Euler(0, 0, angle) * Vector3.right * radius;
-            transform.position = center + offset;
-        } else
-        {
-            if(initialShoot) {
-                this.GetComponent<Rigidbody2D>().AddForce(transform.right * bulletSpeed, ForceMode2D.Impulse);
-                initialShoot = false;
+            if (spawnNum != 3)
+            {
+                Debug.Log("destroy");
+                Destroy(gameObject);
+                return;
+            }
+            if (Time.time - timeEye >= splitTime)
+            {
+                Debug.Log("spawn");
+                Vector2 dir = Quaternion.Euler(0, 0, 15) * gameObject.GetComponent<Rigidbody2D>().linearVelocity.normalized;
+                GameObject clone = Instantiate(eye, new Vector2(gameObject.transform.position.x, gameObject.transform.position.y), Quaternion.Euler(0, 0, gameObject.transform.eulerAngles.z + 15));
+                clone.GetComponent<Rigidbody2D>().AddForce(dir * bulletSpeed, ForceMode2D.Impulse);
+                dir = Quaternion.Euler(0, 0, -15) * gameObject.GetComponent<Rigidbody2D>().linearVelocity.normalized;
+                clone = Instantiate(eye, new Vector2(gameObject.transform.position.x, gameObject.transform.position.y), Quaternion.Euler(0, 0, gameObject.transform.eulerAngles.z - 15));
+                clone.GetComponent<Rigidbody2D>().AddForce(dir * bulletSpeed, ForceMode2D.Impulse);
+                Destroy(gameObject);
             }
         }
     }
