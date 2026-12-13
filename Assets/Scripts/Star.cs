@@ -12,6 +12,13 @@ public class Star : MonoBehaviour
         this.GetComponent<Rigidbody2D>().AddForce(transform.right * bulletSpeed, ForceMode2D.Impulse);
     }
 
+    void Update()
+    {
+        if (Boss.getBossNum() != 3)
+        {
+            Destroy(gameObject);
+        }
+    }
 
     void OnTriggerEnter2D(Collider2D collision)
     {

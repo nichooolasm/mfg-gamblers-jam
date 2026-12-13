@@ -38,6 +38,11 @@ public class Eye : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Boss.getBossNum() > 3)
+        {
+            Destroy(gameObject);
+            return; 
+        }
         if (Boss.getBossNum() == 3) {
             if (spawnNum != 3)
             {
