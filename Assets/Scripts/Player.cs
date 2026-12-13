@@ -15,6 +15,7 @@ public class Player : MonoBehaviour
     [SerializeField] private GameObject gun;
     [SerializeField] private float cooldown;
     [SerializeField] private float health = 100;
+    [SerializeField] private Animator animator;
     Vector2 inputVector;
     float timeSinceShot;
     bool shoot = false;
@@ -42,6 +43,13 @@ public class Player : MonoBehaviour
         direction = mousePos;
         transform.up = direction;
         Vector2 moveVelocity = inputVector * speed;
+        if(inputVector == new Vector2(0, 0))
+        {
+            animator.SetBool("isMoving", false);
+        } else
+        {
+            animator.SetBool("isMoving", true);
+        }
         dest = body.position + moveVelocity * Time.fixedDeltaTime;
         if (shoot && Time.fixedTime - timeSinceShot >= cooldown)
         {
