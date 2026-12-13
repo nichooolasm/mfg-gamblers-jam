@@ -28,6 +28,7 @@ public class Boss : MonoBehaviour
     [SerializeField] private float adjust;
     [SerializeField] private GameObject eye;
     [SerializeField] private GameObject sword;
+    [SerializeField] private GameObject meteor;
     private float timeShot;
     private float timeEye;
     private float timeBlob;
@@ -38,6 +39,7 @@ public class Boss : MonoBehaviour
     private static float bossNum = 1;
     private float eyeTime;
     private float swordTime;
+    private float meteorTime;
     private float eyeConfig = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -75,6 +77,7 @@ public class Boss : MonoBehaviour
                 health = healthBoss2;
                 eyeTime = Time.time;
                 swordTime = Time.time;
+                meteorTime = Time.time;
             } else if (bossNum == 3)
             {
                 rotate = 0;
@@ -120,7 +123,11 @@ public class Boss : MonoBehaviour
             }
             if(health < 250)
             {
-                
+                if(Time.time >= meteorTime)
+                {
+                    Meteor();
+                    meteorTime = Time.time + meteorCooldown;
+                }
             }
             if(health < 150)
             {
@@ -216,6 +223,11 @@ public class Boss : MonoBehaviour
             GameObject clone = Instantiate(sword, this.transform.position, Quaternion.Euler(0, 0, 360 / swordNumber * swords));
             clone.GetComponent<Sword>().PointToPlayer(player.gameObject.transform.position);
         }
+    }
+
+    void Meteor()
+    {
+        GameObject clone = Instantiate(meteor, this.transform.position, Quaternion.Euler(0, 0, UnityEngine.Random.Range(0f, 360f)));
     }
 
     private Vector2 CalcBlobPos()
