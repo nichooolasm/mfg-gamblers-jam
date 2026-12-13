@@ -25,11 +25,11 @@ public class Eye : MonoBehaviour
     void Start()
     {
         spawnNum = Boss.getBossNum();
-        if (Boss.getBossNum() == 2) {
+        if (Boss.getBossNum() == 3) {
             center = this.transform.position;
             angle = this.transform.rotation.eulerAngles.z;
             rotateSpeed *= UnityEngine.Random.Range(0.9f, 1.1f);
-        } else if (Boss.getBossNum() == 3)
+        } else if (Boss.getBossNum() == 2)
         {
             timeEye = Time.time;
         }
@@ -38,7 +38,7 @@ public class Eye : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Boss.getBossNum() == 2) {
+        if (Boss.getBossNum() == 3) {
             if(radius < targetRadius)
             {
                 angle += rotateSpeed * Time.deltaTime;
@@ -53,9 +53,9 @@ public class Eye : MonoBehaviour
                     initialShoot = false;
                 }
             }
-        } else if (Boss.getBossNum() == 3)
+        } else if (Boss.getBossNum() == 2)
         {
-            if (spawnNum != 3)
+            if (spawnNum != 2)
             {
                 Debug.Log("destroy");
                 Destroy(gameObject);

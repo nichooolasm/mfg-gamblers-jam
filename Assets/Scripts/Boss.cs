@@ -32,6 +32,10 @@ public class Boss : MonoBehaviour
     [SerializeField] private GameObject sword;
     [SerializeField] private GameObject meteor;
     [SerializeField] private GameObject feather;
+    [SerializeField] private AudioSource backgroundMusic;
+    [SerializeField] private AudioClip blobMusic;
+    [SerializeField] private AudioClip butterflyMusic;
+    [SerializeField] private AudioClip throneMusic;
     private float timeShot;
     private float timeEye;
     //i love bee time
@@ -53,6 +57,7 @@ public class Boss : MonoBehaviour
     {
         start = Time.time;
         StartCoroutine(Float());
+        PlayLoopingClip(blobMusic);
     }
 
     private IEnumerator Float() 
@@ -78,13 +83,15 @@ public class Boss : MonoBehaviour
         {
             Debug.Log("boss ded");
             bossNum++;
-            if(bossNum == 2)
+            if(bossNum == 3)
             {
-                health = healthBoss2;
-            } else if (bossNum == 3)
-            {
-                rotate = 0;
+                PlayLoopingClip(throneMusic);
                 health = healthBoss3;
+            } else if (bossNum == 2)
+            {
+                PlayLoopingClip(butterflyMusic);
+                rotate = 0;
+                health = healthBoss2;
                 timeEye = Time.time;
             }
             //Destroy(gameObject);
@@ -102,7 +109,7 @@ public class Boss : MonoBehaviour
             {
                 start = Time.time;
             }
-        } else if(bossNum == 2)
+        } else if(bossNum == 3)
         {
             if(Time.time >= eyeTime)
             {
@@ -116,7 +123,7 @@ public class Boss : MonoBehaviour
                 }
                 eyeTime = Time.time + eyeCooldown;
             }
-            if(health < 350)
+            if(health < 450)
             {
                 if(Time.time >= swordTime)
                 {
@@ -124,7 +131,7 @@ public class Boss : MonoBehaviour
                     swordTime = Time.time + swordCooldown;
                 }
             }
-            if(health < 250)
+            if(health < 300)
             {
                 if(Time.time >= meteorTime)
                 {
@@ -132,7 +139,7 @@ public class Boss : MonoBehaviour
                     meteorTime = Time.time + meteorCooldown;
                 }
             }
-            if(health < 150)
+            if(health < 200)
             {
                 if(Time.time >= featherTime)
                 {
@@ -140,7 +147,7 @@ public class Boss : MonoBehaviour
                     featherTime = Time.time + featherCooldown;
                 }
             }
-        } else if (bossNum == 3)
+        } else if (bossNum == 2)
         {
             Eyes();
             Bees();
@@ -273,6 +280,14 @@ public class Boss : MonoBehaviour
     public static float getBossNum()
     {
         return bossNum;
+    }
+
+    void PlayLoopingClip(AudioClip clip)
+    {
+        backgroundMusic.Stop();
+        backgroundMusic.clip = clip;
+        backgroundMusic.loop = true;
+        backgroundMusic.Play();
     }
 
 }
