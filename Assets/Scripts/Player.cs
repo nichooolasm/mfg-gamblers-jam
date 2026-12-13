@@ -33,12 +33,11 @@ public class Player : MonoBehaviour
     public void OnMove(InputValue input)
     {
         inputVector = input.Get<Vector2>().normalized;
-        Debug.Log(inputVector);
     }
 
     public void FixedUpdate()
     {
-        //gun.transform.rotation = Quaternion.Euler(0, 0, gameObject.transform.rotation.z - 40);
+        gun.transform.rotation = Quaternion.Euler(0, 0, gameObject.transform.rotation.z - 40);
         mousePos = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue()) - cam.transform.position;
         direction = mousePos;
         transform.up = direction;
@@ -60,18 +59,18 @@ public class Player : MonoBehaviour
         shoot = !shoot;
     }
 
-    public void OnSprint(InputValue value)
+    public void OnSprint()
     {
-        if (value.isPressed) {
+        if (speed != sprintSpeed) {
             speed = sprintSpeed;
         } else
         {
             speed = walkSpeed;
         }
     }
-    public void OnCrouch(InputValue value)
+    public void OnCrouch()
     {
-        if (value.isPressed) {
+        if (speed != crouchSpeed) {
             speed = crouchSpeed;
         } else
         {
