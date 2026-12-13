@@ -19,6 +19,7 @@ public class Boss : MonoBehaviour
     [SerializeField] private float blobCooldown;
     [SerializeField] private float eyeCooldown;
     [SerializeField] private float eyeCooldown2;
+    [SerializeField] private float beeCooldown;
     [SerializeField] private int eyeNumber;
     [SerializeField] private float featherCooldown;
     [SerializeField] private float meteorCooldown;
@@ -26,8 +27,11 @@ public class Boss : MonoBehaviour
     [SerializeField] private float bulletSpeed;
     [SerializeField] private float adjust;
     [SerializeField] private GameObject eye;
+    [SerializeField] private GameObject bee;
     private float timeShot;
     private float timeEye;
+    //i love bee time
+    private float beeTime;
     private float timeBlob;
     private float rotate = 0;
     private float start;
@@ -121,6 +125,7 @@ public class Boss : MonoBehaviour
         } else if (bossNum == 3)
         {
             Eyes();
+            Bees();
         }
     }
 
@@ -198,6 +203,15 @@ public class Boss : MonoBehaviour
         {
             rotate = 0;
         }
+        }
+    }
+
+    private void Bees()
+    {
+        if (Time.time - beeTime >= beeCooldown) {
+            GameObject clone = Instantiate(bee, new Vector2(body.transform.position.x, body.transform.position.y), Quaternion.Euler(0, 0, 0));
+            clone.GetComponent<Bee>().AddPlayer(player);
+            beeTime = Time.time;
         }
     }
 

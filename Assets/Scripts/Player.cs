@@ -2,7 +2,7 @@ using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 public class Player : MonoBehaviour
 {
     [SerializeField] private float walkSpeed;
@@ -12,6 +12,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float recoil;
     [SerializeField] private Rigidbody2D body;
     [SerializeField] private GameObject bullet;
+    [SerializeField] private Image image;
     [SerializeField] private GameObject gun;
     [SerializeField] private float cooldown;
     [SerializeField] private float health = 100;
@@ -91,6 +92,12 @@ public class Player : MonoBehaviour
     {
         Debug.Log("hit");
         health -= damage;
+        image.gameObject.GetComponent<Damage>().ShowDamage();
+    }
+
+    public Rigidbody2D getRigidBody()
+    {
+        return body;
     }
 
 }

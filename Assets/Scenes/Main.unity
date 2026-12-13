@@ -465,6 +465,7 @@ MonoBehaviour:
   recoil: 0.05
   body: {fileID: 143030199}
   bullet: {fileID: 158341502}
+  image: {fileID: 661902064}
   gun: {fileID: 298481381}
   cooldown: 0.1
   health: 0
@@ -1759,7 +1760,7 @@ SpriteRenderer:
   m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.20754719, g: 0.20754719, b: 0.20754719, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -4071,7 +4072,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   player: {fileID: 143030201}
-  image: {fileID: 661902064}
 --- !u!1 &2109141053
 GameObject:
   m_ObjectHideFlags: 0
@@ -4192,6 +4192,7 @@ MonoBehaviour:
   blobCooldown: 0.2
   eyeCooldown: 1.25
   eyeCooldown2: 1
+  beeCooldown: 5
   eyeNumber: 20
   featherCooldown: 0
   meteorCooldown: 0
@@ -4199,6 +4200,7 @@ MonoBehaviour:
   bulletSpeed: 0.25
   adjust: 1.5
   eye: {fileID: 8965108267853643680, guid: 5f986d4096a90422bb15c8c91d58f59e, type: 3}
+  bee: {fileID: 5381190647334792565, guid: 22ac2e0b17e8348c5a5032c06b53f439, type: 3}
 --- !u!58 &2109141057
 CircleCollider2D:
   m_ObjectHideFlags: 0
