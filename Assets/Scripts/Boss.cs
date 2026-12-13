@@ -29,6 +29,7 @@ public class Boss : MonoBehaviour
     [SerializeField] private GameObject eye;
     [SerializeField] private GameObject sword;
     [SerializeField] private GameObject meteor;
+    [SerializeField] private GameObject feather;
     private float timeShot;
     private float timeEye;
     private float timeBlob;
@@ -40,6 +41,7 @@ public class Boss : MonoBehaviour
     private float eyeTime;
     private float swordTime;
     private float meteorTime;
+    private float featherTime;
     private float eyeConfig = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -75,9 +77,6 @@ public class Boss : MonoBehaviour
             if(bossNum == 2)
             {
                 health = healthBoss2;
-                eyeTime = Time.time;
-                swordTime = Time.time;
-                meteorTime = Time.time;
             } else if (bossNum == 3)
             {
                 rotate = 0;
@@ -131,7 +130,11 @@ public class Boss : MonoBehaviour
             }
             if(health < 150)
             {
-                
+                if(Time.time >= featherTime)
+                {
+                    Feathers();
+                    featherTime = Time.time + featherCooldown;
+                }
             }
         } else if (bossNum == 3)
         {
@@ -228,6 +231,11 @@ public class Boss : MonoBehaviour
     void Meteor()
     {
         GameObject clone = Instantiate(meteor, this.transform.position, Quaternion.Euler(0, 0, UnityEngine.Random.Range(0f, 360f)));
+    }
+
+    void Feathers()
+    {
+         GameObject clone = Instantiate(feather, new Vector3(UnityEngine.Random.Range(-15f, 15f), 15, 0), Quaternion.Euler(0, 0, 0));
     }
 
     private Vector2 CalcBlobPos()
