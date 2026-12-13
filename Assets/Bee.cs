@@ -39,8 +39,13 @@ public class Bee : MonoBehaviour
         body.MoveRotation(math.degrees(math.atan2((player.ClosestPoint(body.transform.position) - body.position).y, (player.ClosestPoint(body.transform.position) - body.position).x)) + 90);
     }
 
-    void OnCollisionEnter2D()
+    void OnCollisionEnter2D(Collision2D collision)
     {
+        if(collision.collider.gameObject.CompareTag("Wall"))
+        {
+            Explode();
+            return;
+        }
         player.gameObject.GetComponent<Player>().Damage(5);
         Explode();
     }
