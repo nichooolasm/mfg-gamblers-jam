@@ -111,6 +111,7 @@ MonoBehaviour:
   rotateSpeed: 270
   expandSpeed: 1
   bulletSpeed: -0.25
+  bulletSpeed2: 0.5
   splitTime: 1
   blood: {fileID: 1312008012831017917, guid: ed6f648f92cec427a9d9d17121cac3d7, type: 3}
   eye: {fileID: 8965108267853643680}

@@ -16,6 +16,7 @@ public class Eye : MonoBehaviour
     [SerializeField] private float rotateSpeed;
     [SerializeField] private float expandSpeed;
     [SerializeField] private float bulletSpeed;
+    [SerializeField] private float bulletSpeed2;
     [SerializeField] private float splitTime;
     [SerializeField] private ParticleSystem blood;
     [SerializeField] private GameObject eye;
@@ -65,10 +66,10 @@ public class Eye : MonoBehaviour
                 Debug.Log("spawn");
                 Vector2 dir = Quaternion.Euler(0, 0, 15) * gameObject.GetComponent<Rigidbody2D>().linearVelocity.normalized;
                 GameObject clone = Instantiate(eye, new Vector2(gameObject.transform.position.x, gameObject.transform.position.y), Quaternion.Euler(0, 0, gameObject.transform.eulerAngles.z + 15));
-                clone.GetComponent<Rigidbody2D>().AddForce(dir * bulletSpeed, ForceMode2D.Impulse);
+                clone.GetComponent<Rigidbody2D>().AddForce(dir * bulletSpeed2, ForceMode2D.Impulse);
                 dir = Quaternion.Euler(0, 0, -15) * gameObject.GetComponent<Rigidbody2D>().linearVelocity.normalized;
                 clone = Instantiate(eye, new Vector2(gameObject.transform.position.x, gameObject.transform.position.y), Quaternion.Euler(0, 0, gameObject.transform.eulerAngles.z - 15));
-                clone.GetComponent<Rigidbody2D>().AddForce(dir * bulletSpeed, ForceMode2D.Impulse);
+                clone.GetComponent<Rigidbody2D>().AddForce(dir * bulletSpeed2, ForceMode2D.Impulse);
                 Destroy(gameObject);
             }
         }
