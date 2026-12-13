@@ -464,6 +464,7 @@ MonoBehaviour:
   recoil: 0.05
   body: {fileID: 143030199}
   bullet: {fileID: 158341502}
+  gun: {fileID: 0}
   cooldown: 0.1
   health: 0
 --- !u!1001 &158341501
@@ -1174,7 +1175,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1280, y: 960}
+  m_SizeDelta: {x: 2000, y: 1500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &661902064
 MonoBehaviour:
