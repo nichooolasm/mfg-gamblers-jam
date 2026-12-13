@@ -4177,10 +4177,12 @@ MonoBehaviour:
   eyeNumber: 20
   featherCooldown: 0
   meteorCooldown: 0
-  swordCooldown: 0
+  swordCooldown: 1.5
+  swordNumber: 10
   bulletSpeed: 0.25
   adjust: 1.5
   eye: {fileID: 8965108267853643680, guid: 5f986d4096a90422bb15c8c91d58f59e, type: 3}
+  sword: {fileID: 6255141910863445937, guid: a3a84f14d806340d1960caacd5ef26be, type: 3}
 --- !u!58 &2109141057
 CircleCollider2D:
   m_ObjectHideFlags: 0

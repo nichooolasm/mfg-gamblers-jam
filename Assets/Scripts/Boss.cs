@@ -21,9 +21,11 @@ public class Boss : MonoBehaviour
     [SerializeField] private float featherCooldown;
     [SerializeField] private float meteorCooldown;
     [SerializeField] private float swordCooldown;
+    [SerializeField] private float swordNumber;
     [SerializeField] private float bulletSpeed;
     [SerializeField] private float adjust;
     [SerializeField] private GameObject eye;
+    [SerializeField] private GameObject sword;
     private float timeShot;
     private float timeBlob;
     private float rotate = 0;
@@ -32,6 +34,7 @@ public class Boss : MonoBehaviour
     private float change = 0.8f;
     private static float bossNum = 1;
     private float eyeTime;
+    private float swordTime;
     private float eyeConfig = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -68,6 +71,7 @@ public class Boss : MonoBehaviour
             {
                 health = healthBoss2;
                 eyeTime = Time.time;
+                swordTime = Time.time;
             }
             //Destroy(gameObject);
         }
@@ -100,7 +104,11 @@ public class Boss : MonoBehaviour
             }
             if(health < 350)
             {
-                
+                if(Time.time >= swordTime)
+                {
+                    Swords();
+                    swordTime = Time.time + swordCooldown;
+                }
             }
             if(health < 250)
             {
@@ -170,6 +178,15 @@ public class Boss : MonoBehaviour
                 GameObject clone = Instantiate(eye, eyePosition, Quaternion.Euler(0, 0, 360 / eyeNumber * eyes));
             }
             startingDegrees += 90;
+        }
+    }
+
+    private void Swords()
+    {
+        for(int swords = 0; swords < swordNumber; swords++)
+        {
+            GameObject clone = Instantiate(sword, this.transform.position, Quaternion.Euler(0, 0, 360 / swordNumber * swords));
+            clone.GetComponent<Sword>().PointToPlayer(player.gameObject.transform.position);
         }
     }
 
